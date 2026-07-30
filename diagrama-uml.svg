@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Diagrama de classes UML — Sistema Acadêmico</title>
+  <desc id="descricao">Classes e relacionamentos do sistema acadêmico de gerenciamento de entregas.</desc>
+  <style>
+    .bg { fill:#f8fafc } .box { fill:#fff; stroke:#334155; stroke-width:2 } .interface { fill:#eff6ff; stroke:#1d4ed8; stroke-width:2 } .entity { fill:#f0fdf4; stroke:#15803d; stroke-width:2 } .service { fill:#fff7ed; stroke:#c2410c; stroke-width:2 } .support { fill:#faf5ff; stroke:#7e22ce; stroke-width:2 } .enum { fill:#fefce8; stroke:#a16207; stroke-width:2 } .line { stroke:#475569; stroke-width:2; fill:none } .dependency { stroke:#64748b; stroke-width:2; stroke-dasharray:8 6; fill:none } .title { font:700 26px Arial,sans-serif; fill:#0f172a } .stereo { font:italic 15px Arial,sans-serif; fill:#475569 } .name { font:700 20px Arial,sans-serif; fill:#0f172a } .text { font:15px 'Courier New',monospace; fill:#1e293b } .small { font:14px Arial,sans-serif; fill:#334155 } .label { font:700 14px Arial,sans-serif; fill:#334155 } .divider { stroke:#94a3b8; stroke-width:1.5 }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#475569"/></marker>
+    <marker id="openTriangle" markerWidth="13" markerHeight="13" refX="12" refY="6" orient="auto"><path d="M0,6 L12,0 L12,12 z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/></marker>
+    <marker id="diamond" markerWidth="14" markerHeight="14" refX="3" refY="6" orient="auto"><path d="M0,6 L5,1 L10,6 L5,11 z" fill="#fff" stroke="#475569" stroke-width="1.3"/></marker>
+  </defs>
+  <rect class="bg" width="1800" height="1280"/>
+  <text x="900" y="42" text-anchor="middle" class="title">Sistema Acadêmico de Gerenciamento de Entregas — Diagrama UML de Classes</text>
+
+  <!-- Interface -->
+  <g transform="translate(55,85)">
+    <rect class="interface" width="465" height="408" rx="4"/>
+    <text x="232" y="28" text-anchor="middle" class="stereo">«interface»</text><text x="232" y="54" text-anchor="middle" class="name">ISistemaAcademico</text>
+    <line x1="0" y1="68" x2="465" y2="68" class="divider"/>
+    <text x="14" y="94" class="text">+ cadastrarAluno(aluno: Aluno): void</text>
+    <text x="14" y="118" class="text">+ removerAluno(matricula: String): void</text>
+    <text x="14" y="142" class="text">+ pesquisarAlunoPorMatricula(...): Aluno</text>
+    <text x="14" y="166" class="text">+ pesquisarAlunoPorNome(nome: String): List&lt;Aluno&gt;</text>
+    <text x="14" y="190" class="text">+ cadastrarAtividade(atividade: Atividade): void</text>
+    <text x="14" y="214" class="text">+ removerAtividade(codigo: String): void</text>
+    <text x="14" y="238" class="text">+ listarAtividadesPorDisciplina(...): List&lt;Atividade&gt;</text>
+    <text x="14" y="262" class="text">+ registrarEntrega(entrega: Entrega): void</text>
+    <text x="14" y="286" class="text">+ cancelarEntrega(id: String): void</text>
+    <text x="14" y="310" class="text">+ avaliarEntrega(id: String, nota: double): void</text>
+    <text x="14" y="334" class="text">+ listarEntregasPorAluno(...): List&lt;Entrega&gt;</text>
+    <text x="14" y="358" class="text">+ listarEntregasAtrasadas(): List&lt;Entrega&gt;</text>
+    <text x="14" y="382" class="text">+ calcularMediaAlunoDisciplina(...): double</text>
+    <text x="14" y="406" class="text">+ salvarDados(...) / recuperarDados(...): void</text>
+  </g>
+
+  <!-- Facade -->
+  <g transform="translate(655,85)">
+    <rect class="service" width="500" height="385" rx="4"/>
+    <text x="250" y="32" text-anchor="middle" class="name">SistemaAcademico</text><line x1="0" y1="45" x2="500" y2="45" class="divider"/>
+    <text x="14" y="70" class="text">- alunos: Map&lt;String, Aluno&gt;</text>
+    <text x="14" y="94" class="text">- atividades: Map&lt;String, Atividade&gt;</text>
+    <text x="14" y="118" class="text">- entregas: Map&lt;String, Entrega&gt;</text>
+    <text x="14" y="142" class="text">- gravadorDeDados: GravadorDeDados</text><line x1="0" y1="156" x2="500" y2="156" class="divider"/>
+    <text x="14" y="181" class="text">+ cadastrar / remover / pesquisar aluno</text>
+    <text x="14" y="205" class="text">+ cadastrar / remover / listar atividade</text>
+    <text x="14" y="229" class="text">+ registrar / cancelar / avaliar entrega</text>
+    <text x="14" y="253" class="text">+ listar entregas e calcular média</text>
+    <text x="14" y="277" class="text">+ salvarDados(caminho: String): void</text>
+    <text x="14" y="301" class="text">+ recuperarDados(caminho: String): void</text>
+    <text x="14" y="340" class="small">Implementação concreta da fachada</text>
+  </g>
+
+  <!-- GUI -->
+  <g transform="translate(1305,105)">
+    <rect class="support" width="420" height="250" rx="4"/>
+    <text x="210" y="32" text-anchor="middle" class="name">SistemaAcademicoGUI</text><line x1="0" y1="45" x2="420" y2="45" class="divider"/>
+    <text x="14" y="71" class="text">- sistema: ISistemaAcademico</text>
+    <text x="14" y="95" class="text">- perfilAtual: String</text>
+    <text x="14" y="119" class="text">- tabela: JTable</text><line x1="0" y1="134" x2="420" y2="134" class="divider"/>
+    <text x="14" y="160" class="text">+ SistemaAcademicoGUI(...)</text>
+    <text x="14" y="184" class="text">+ main(args: String[]): void</text>
+    <text x="14" y="220" class="small">Camada de apresentação Swing</text>
+  </g>
+
+  <!-- Entities -->
+  <g transform="translate(55,650)"><rect class="entity" width="420" height="285" rx="4"/><text x="210" y="32" text-anchor="middle" class="name">Aluno</text><line x1="0" y1="45" x2="420" y2="45" class="divider"/><text x="14" y="71" class="text">- matricula: String</text><text x="14" y="95" class="text">- nome: String</text><text x="14" y="119" class="text">- curso: String</text><text x="14" y="143" class="text">- email: String</text><line x1="0" y1="157" x2="420" y2="157" class="divider"/><text x="14" y="182" class="text">+ Aluno(matricula, nome, curso, email)</text><text x="14" y="206" class="text">+ getters / setters</text><text x="14" y="230" class="text">+ equals() / hashCode() / toString()</text><text x="14" y="265" class="small">«Serializable»</text></g>
+  <g transform="translate(610,650)"><rect class="entity" width="430" height="310" rx="4"/><text x="215" y="32" text-anchor="middle" class="name">Atividade</text><line x1="0" y1="45" x2="430" y2="45" class="divider"/><text x="14" y="71" class="text">- codigo: String</text><text x="14" y="95" class="text">- titulo: String</text><text x="14" y="119" class="text">- disciplina: String</text><text x="14" y="143" class="text">- professor: String</text><text x="14" y="167" class="text">- prazoEntrega: LocalDateTime</text><line x1="0" y1="181" x2="430" y2="181" class="divider"/><text x="14" y="206" class="text">+ Atividade(codigo, titulo, ...)</text><text x="14" y="230" class="text">+ getters / setters</text><text x="14" y="254" class="text">+ equals() / hashCode() / toString()</text><text x="14" y="289" class="small">«Serializable»</text></g>
+  <g transform="translate(1175,615)"><rect class="entity" width="550" height="390" rx="4"/><text x="275" y="32" text-anchor="middle" class="name">Entrega</text><line x1="0" y1="45" x2="550" y2="45" class="divider"/><text x="14" y="71" class="text">- id: String</text><text x="14" y="95" class="text">- matriculaAluno: String</text><text x="14" y="119" class="text">- codigoAtividade: String</text><text x="14" y="143" class="text">- dataHoraEntrega: LocalDateTime</text><text x="14" y="167" class="text">- conteudo: String</text><text x="14" y="191" class="text">- nota: Double</text><text x="14" y="215" class="text">- status: StatusEntrega</text><line x1="0" y1="229" x2="550" y2="229" class="divider"/><text x="14" y="254" class="text">+ Entrega(id, matriculaAluno, ...)</text><text x="14" y="278" class="text">+ getters / setters</text><text x="14" y="302" class="text">+ equals() / hashCode() / toString()</text><text x="14" y="344" class="small">Associa Aluno e Atividade pelas suas chaves</text><text x="14" y="370" class="small">«Serializable»</text></g>
+
+  <!-- Persistence/support -->
+  <g transform="translate(55,1045)"><rect class="support" width="420" height="190" rx="4"/><text x="210" y="32" text-anchor="middle" class="name">DadosSistema</text><line x1="0" y1="45" x2="420" y2="45" class="divider"/><text x="14" y="71" class="text">- alunos: Map&lt;String, Aluno&gt;</text><text x="14" y="95" class="text">- atividades: Map&lt;String, Atividade&gt;</text><text x="14" y="119" class="text">- entregas: Map&lt;String, Entrega&gt;</text><line x1="0" y1="133" x2="420" y2="133" class="divider"/><text x="14" y="159" class="text">+ getters dos três mapas</text><text x="14" y="181" class="small">«Serializable»</text></g>
+  <g transform="translate(610,1045)"><rect class="support" width="430" height="190" rx="4"/><text x="215" y="32" text-anchor="middle" class="name">GravadorDeDados</text><line x1="0" y1="45" x2="430" y2="45" class="divider"/><text x="14" y="75" class="text">+ gravar(caminho, dados): void</text><text x="14" y="101" class="text">+ recuperar(caminho): DadosSistema</text><text x="14" y="143" class="small">Serialização Java em arquivo</text><text x="14" y="167" class="small">Lança IOException</text></g>
+  <g transform="translate(1175,1060)"><rect class="enum" width="260" height="150" rx="4"/><text x="130" y="26" text-anchor="middle" class="stereo">«enumeration»</text><text x="130" y="53" text-anchor="middle" class="name">StatusEntrega</text><line x1="0" y1="66" x2="260" y2="66" class="divider"/><text x="16" y="94" class="text">ENTREGUE</text><text x="16" y="118" class="text">ATRASADA</text><text x="16" y="142" class="text">AVALIADA</text></g>
+  <g transform="translate(1510,1060)"><rect class="support" width="215" height="150" rx="4"/><text x="107" y="31" text-anchor="middle" class="name">EntidadeNao</text><text x="107" y="55" text-anchor="middle" class="name">EncontradaException</text><line x1="0" y1="70" x2="215" y2="70" class="divider"/><text x="12" y="100" class="text">+ Exception</text><text x="12" y="128" class="small">Erro de domínio</text></g>
+
+  <!-- relationships -->
+  <path d="M655,275 L520,275" class="dependency" marker-end="url(#openTriangle)"/><text x="545" y="260" class="label">realiza</text>
+  <path d="M1305,230 L1155,230" class="dependency" marker-end="url(#arrow)"/><text x="1190" y="214" class="label">usa</text>
+  <path d="M810,470 L810,610" class="line" marker-start="url(#diamond)" marker-end="url(#arrow)"/><text x="825" y="540" class="label">mantém</text>
+  <path d="M655,430 L265,650" class="line" marker-start="url(#diamond)" marker-end="url(#arrow)"/><text x="455" y="520" class="label">1</text><text x="323" y="625" class="label">0..*</text>
+  <path d="M900,470 L825,650" class="line" marker-start="url(#diamond)" marker-end="url(#arrow)"/><text x="878" y="570" class="label">0..*</text>
+  <path d="M1080,470 L1435,615" class="line" marker-start="url(#diamond)" marker-end="url(#arrow)"/><text x="1230" y="525" class="label">0..*</text>
+  <path d="M800,470 L820,1045" class="dependency" marker-end="url(#arrow)"/><text x="835" y="785" class="label">salva / recupera</text>
+  <path d="M1040,1135 L1175,1135" class="dependency" marker-end="url(#arrow)"/><text x="1060" y="1120" class="label">manipula</text>
+  <path d="M1435,1005 L1305,1060" class="dependency" marker-end="url(#arrow)"/><text x="1370" y="1045" class="label">status</text>
+  <path d="M1010,470 L1615,1060" class="dependency" marker-end="url(#arrow)"/><text x="1400" y="760" class="label">lança</text>
+  <path d="M265,935 L265,1045" class="dependency" marker-end="url(#arrow)"/><path d="M825,960 L390,1045" class="dependency" marker-end="url(#arrow)"/><path d="M1435,1005 L430,1045" class="dependency" marker-end="url(#arrow)"/>
+  <text x="480" y="1260" text-anchor="middle" class="small">Legenda: losango vazio = agregação · linha tracejada = dependência · triângulo vazio = realização de interface</text>
+</svg>
